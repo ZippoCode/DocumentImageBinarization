@@ -1,9 +1,11 @@
 torch
 torchvision
+kornia
 numpy
 Pillow
 PyYAML
 typing_extensions
+tqdm
 pytorch-ignite
 wandb
 opencv-python

@@ -14,3 +14,4 @@ remote_interpreter
 configs/.DS_Store
 docs/*
 /checkpoints/
+/samples/

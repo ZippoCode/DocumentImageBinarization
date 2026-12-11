@@ -94,24 +94,32 @@ For GPU support, install the `torch`/`torchvision` build matching your CUDA vers
 
 ### Download the pre-trained model
 
-Download [`lama_checkpoints.zip`](TODO(Salvatore): new public link to the checkpoint) into the repository root and
-extract it:
+The weights are hosted on [Hugging Face](https://huggingface.co/zetahug/document_image_binarization). Both models use
+the 9-block configuration and were trained with H-DIBCO 2018 held out (see the last two rows of the results table):
+
+| File | Training patches | Size |
+|---|---|---|
+| [`ffc9_hdibco2018_patch512.pth`](https://huggingface.co/zetahug/document_image_binarization/resolve/main/ffc9_hdibco2018_patch512.pth) (recommended) | 512×512 | ~119 MB |
+| [`ffc9_hdibco2018_patch256.pth`](https://huggingface.co/zetahug/document_image_binarization/resolve/main/ffc9_hdibco2018_patch256.pth) | 256×256 | ~119 MB |
 
 ```bash
-unzip lama_checkpoints.zip   # creates lama_checkpoints.pth
+mkdir -p checkpoints
+wget -P checkpoints https://huggingface.co/zetahug/document_image_binarization/resolve/main/ffc9_hdibco2018_patch512.pth
+# or, without wget (e.g. on macOS):
+# curl -L -o checkpoints/ffc9_hdibco2018_patch512.pth https://huggingface.co/zetahug/document_image_binarization/resolve/main/ffc9_hdibco2018_patch512.pth
 ```
 
 ### Binarize an image
 
 ```bash
-python main.py --image images/1.png
+python main.py --image images/1.png --path_checkpoints checkpoints/ffc9_hdibco2018_patch512.pth
 ```
 
 Expected output:
 
 ```
 [YYYY-MM-DD HH:MM:SS] Using cpu device
-[YYYY-MM-DD HH:MM:SS] Loaded pretrained checkpoint model from "lama_checkpoints.pth"
+[YYYY-MM-DD HH:MM:SS] Loaded pretrained checkpoint model from "checkpoints/ffc9_hdibco2018_patch512.pth"
 [YYYY-MM-DD HH:MM:SS] Created patches
 [YYYY-MM-DD HH:MM:SS] Predicted image
 [YYYY-MM-DD HH:MM:SS] The folder "results/" has been created.
