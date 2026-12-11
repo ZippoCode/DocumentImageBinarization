@@ -9,3 +9,8 @@ remote_interpreter
 *.pyc
 *.pth
 *.sh
+
+.DS_Store
+configs/.DS_Store
+docs/*
+/checkpoints/
