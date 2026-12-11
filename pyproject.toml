@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docbin"
+version = "0.1.0"
+description = "Document image binarization with Fast Fourier Convolution"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Salvatore Prochilo" }]
+requires-python = ">=3.10"
+keywords = ["document image binarization", "fast fourier convolution", "dibco", "pytorch"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "numpy>=1.23",
+    "Pillow>=9.0",
+    "PyYAML>=6.0",
+    "torch>=2.0",
+    "torchvision>=0.15",
+]
+
+[project.optional-dependencies]
+train = ["wandb>=0.15"]
+figures = ["matplotlib>=3.6", "opencv-python-headless>=4.7", "scikit-image>=0.20"]
+dev = ["pytest>=7.4", "ruff>=0.5"]
+
+[project.urls]
+Repository = "https://github.com/ZippoCode/DocumentImageBinarization"
+Weights = "https://huggingface.co/zetahug/document_image_binarization"
+
+[project.scripts]
+docbin = "docbin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+docbin = ["py.typed"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+# `F` / `TF` for torch(vision) functional modules is the usual PyTorch convention.
+ignore = ["N812"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["docbin"]
+known-local-folder = ["conftest"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/docbin/models/ffc.py" = ["N801"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

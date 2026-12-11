@@ -1,0 +1,37 @@
+# Leave-one-year-out training: DIBCO 2013 is held out for validation/testing.
+# Training patches are created with:
+#   docbin make-patches --images dataset/training/original --ground-truth dataset/training/ground_truth \
+#       --output dataset/patches/256/2013 --held-out 2013 --patch-size 384 --stride 192
+
+data:
+  train_images: dataset/patches/256/2013/train
+  train_ground_truth: dataset/patches/256/2013/train_gt
+  valid_images: dataset/training/original/2013
+  valid_ground_truth: dataset/training/ground_truth/2013
+  patch_size: 256
+  augmentation: default
+  merge_patches: true
+
+training:
+  epochs: 150
+  batch_size: 4
+  num_workers: 2
+  learning_rate: 0.00015
+  loss: binary_cross_entropy
+  # The thesis experiments ran with AdamW (the original code mapped "Adam" to AdamW).
+  optimizer: AdamW
+  optimizer_kwargs:
+    betas: [0.9, 0.95]
+    eps: 1.0e-08
+    weight_decay: 0.05
+    amsgrad: false
+  patience: 30
+  seed: 110
+  log_every: 100
+
+validation:
+  patch_size: 256
+  threshold: 0.5
+  batch_size: 4
+
+checkpoint_dir: weights

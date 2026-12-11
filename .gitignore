@@ -1,17 +1,25 @@
+# Data, weights and outputs
 /dataset/
 /weights/
-/results/
-/jobs/
-/runs/
-/.idea/
-/__pycache__/
-remote_interpreter
-*.pyc
-*.pth
-*.sh
-
-.DS_Store
-configs/.DS_Store
-docs/*
 /checkpoints/
+/results/
+/runs/
+/wandb/
 /samples/
+/docs/
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and OS
+/.idea/
+.vscode/
+.DS_Store
